@@ -42,10 +42,10 @@ int main(int argc, char *argv[])
     {
 	case '+':
 	    addition(tail1, tail2, &headR, &tailR);
-		printf("OPERAND 1 is %s\n",argv[1]);
-		printf("sign is '%s'\n",argv[2]);
-		printf("OPERAND 2 is %s\n",argv[3]);
-		printf("\nResult : ");
+		printf("OPERAND1 -> %s\n",argv[1]);
+		printf("OPERATOR -> %s\n",argv[2]);
+		printf("OPERAND2 -> %s\n",argv[3]);
+		printf("\nRESULT : ");
 		if(sign_flag==1)
 		{
 			printf("-");
@@ -73,10 +73,10 @@ int main(int argc, char *argv[])
 		{
 			subtraction(tail2,tail1,&headR,&tailR);
 		}
-		printf("OPERAND 1 is %s\n",argv[1]);
-		printf("sign is '%s'\n",argv[2]);
-		printf("OPERAND 2 is %s\n",argv[3]);
-		printf("\nResult : ");
+		printf("OPERAND1 -> %s\n",argv[1]);
+		printf("OPERATOR -> %s\n",argv[2]);
+		printf("OPERAND2 -> %s\n",argv[3]);
+		printf("\nRESULT : ");
 		if(sign_flag==1)
 		{
 			printf("-");
@@ -92,10 +92,10 @@ int main(int argc, char *argv[])
 	case 'x':
 	case 'X':
 		multiplication(tail1, tail2, &headR, &tailR);
-		printf("OPERAND 1 is %s\n",argv[1]);
-		printf("sign is '%s'\n",argv[2]);
-		printf("OPERAND 2 is %s\n",argv[3]);
-		printf("\nResult : ");
+		printf("OPERAND1 -> %s\n",argv[1]);
+		printf("OPERATOR -> %s\n",argv[2]);
+		printf("OPERAND2 -> %s\n",argv[3]);
+		printf("\nRESULT : ");
 		if(sign_flag==1)
 		{
 			printf("-");
@@ -119,10 +119,10 @@ int main(int argc, char *argv[])
 		{
 			division(head1,head2, tail2, &headR, &tailR);
 		}
-		printf("OPERAND 1 is %s\n",argv[1]);
-		printf("sign is '%s'\n",argv[2]);
-		printf("OPERAND 2 is %s\n",argv[3]);
-		printf("\nResult : ");
+		printf("OPERAND1 -> %s\n",argv[1]);
+		printf("OPERATOR -> %s\n",argv[2]);
+		printf("OPERAND2 -> %s\n",argv[3]);
+		printf("\nRESULT : ");
 		if(sign_flag==1)
 		{
 			printf("-");

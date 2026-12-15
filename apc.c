@@ -18,12 +18,12 @@ int cla_validation(int argc,char* argv[])
     }
     if(argv[1][0] == '\0')
     {
-        printf("Error : Operand is empty\n");
+        printf("Error : Operand 1 is empty\n");
         return FAILURE;
     }
     if(argv[3][0] == '\0')
     {
-        printf("Error : Operand is empty\n");
+        printf("Error : Operand 2 is empty\n");
         return FAILURE;
     }
     if(argv[2][0]!='+' && argv[2][0]!='-' && argv[2][0]!='x' &&  argv[2][0]!='X'  && argv[2][0]!='/' )
@@ -85,7 +85,10 @@ int cla_validation(int argc,char* argv[])
         }
         if(flag)
         {
-            printf("Error : Division by zero is undefined\n");
+            printf("OPERAND1 -> %s\n",argv[1]);
+			printf("OPERATOR -> %s\n",argv[2]);
+			printf("OPERAND2 -> %s\n",argv[3]);
+			printf("\nRuntime error: divide by zero\n");
             return FAILURE;
         }
     }
