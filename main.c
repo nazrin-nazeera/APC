@@ -8,8 +8,11 @@ int main(int argc, char *argv[])
     {
 		return 1;
     }
+	
+    // Create 2 lists of operands
 	create_list(argv[1],&head1,&tail1);
 	create_list(argv[3],&head2,&tail2);
+	// Remove pre zeros
 	remove_pre_zeros(&head1);
     remove_pre_zeros(&head2);
 	char oper = argv[2][0];
@@ -31,12 +34,6 @@ int main(int argc, char *argv[])
 	{
 		oper = '/';
 	}
-
-    // Create 2 lists of operands
-
-    // Remove pre zeros
-
-    
 
     switch(oper)
     {
@@ -85,7 +82,6 @@ int main(int argc, char *argv[])
 		else
 	    	print_list(headR);
 		
-		//print_list(headR);
 		printf("\n");
 	    break;
 
@@ -104,7 +100,6 @@ int main(int argc, char *argv[])
 		else
 	    	print_list(headR);
 		
-	    //print_list(headR);
 		printf("\n");
 	    break;
 
@@ -131,7 +126,6 @@ int main(int argc, char *argv[])
 		else
 	    	print_list(headR);
 		
-	    //print_list(headR);
 		printf("\n");
 	    break;
 	  

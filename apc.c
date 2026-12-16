@@ -65,14 +65,13 @@ int cla_validation(int argc,char* argv[])
     }
     for(i=start;argv[3][i]!='\0';i++)
     {
-        if (argv[3][i] <'0' || argv[3][i] >'9')
+        if(argv[3][i] <'0' || argv[3][i] >'9')
         {
             printf("Error : Operand '%s' is not a valid number\n", argv[3]);
             return FAILURE;
         }
     }
-
-    // division by zero (start still points after the sign of operand2)
+    // division by zero
     if(argv[2][0]=='/')
     {
         flag=1;
@@ -189,7 +188,6 @@ int delete_list(node **head, node **tail)
 }
 void print_list(node *head)
 {
-    	/* Cheking the list is empty or not */
 	if (head == NULL)
 	{
 		printf("EMPTY");
@@ -199,10 +197,8 @@ void print_list(node *head)
 	    
 	    while (head)		
 	    {
-		    /* Printing the list */
 		    printf("%d", head -> data);
 
-		    /* Travering in forward direction */
 		    head = head -> next;
 		    
 	    }
