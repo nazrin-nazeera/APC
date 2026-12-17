@@ -213,11 +213,11 @@ int compare_list(node *head1, node *head2)
     {
         return OPERAND1;
     }
-    if(len1<len2)
+    else if(len1<len2)
     {
         return OPERAND2;
     }
-    if(len1==len2)
+    else //if(len1==len2)
     {
         node* temp1=head1;
         node* temp2=head2;
@@ -227,11 +227,11 @@ int compare_list(node *head1, node *head2)
             {
                 return OPERAND1;
             }
-            if((temp1->data)<(temp2->data))
+            else if((temp1->data)<(temp2->data))
             {
                 return OPERAND2;
             }
-            if((temp1->data )== (temp2->data))
+            else if((temp1->data )== (temp2->data))
             {
                 temp1=temp1->next;
                 temp2=temp2->next;
