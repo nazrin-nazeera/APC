@@ -6,18 +6,30 @@ int main(int argc, char *argv[])
     // Validation
     if (cla_validation(argc, argv) == FAILURE)
     {
-		return 1;
+		return FAILURE;
     }
 	
     // Create 2 lists of operands
-	create_list(argv[1],&head1,&tail1);
-	create_list(argv[3],&head2,&tail2);
+	if (create_list(argv[1], &head1, &tail1) == FAILURE)
+	{
+		delete_list(&head1, &tail1);
+		return FAILURE;
+	}
+
+	if (create_list(argv[3], &head2, &tail2) == FAILURE)
+	{
+		delete_list(&head1, &tail1);
+		delete_list(&head2, &tail2);
+		return FAILURE;
+	}
 	// Remove pre zeros
 	remove_pre_zeros(&head1);
     remove_pre_zeros(&head2);
 	char oper = argv[2][0];
-	int oper_flag=0,sign_flag=0;
+	int oper_flag=0,sign_flag=0,ret;
+
 	sign_check(head1,head2,argv[1],argv[3],argv[2],&oper_flag,&sign_flag);
+
 	if(oper_flag==0)
 	{
 		oper = '+';
@@ -38,11 +50,17 @@ int main(int argc, char *argv[])
     switch(oper)
     {
 	case '+':
-	    addition(tail1, tail2, &headR, &tailR);
+	    if(addition(tail1, tail2, &headR, &tailR) == FAILURE)
+        {
+			delete_list(&head1, &tail1);
+			delete_list(&head2, &tail2);
+			delete_list(&headR, &tailR);
+			return FAILURE;
+        }
 		printf("OPERAND1 -> %s\n",argv[1]);
 		printf("OPERATOR -> %s\n",argv[2]);
 		printf("OPERAND2 -> %s\n",argv[3]);
-		printf("\nRESULT : ");
+		printf("\nRESULT -> ");
 		if(sign_flag==1)
 		{
 			printf("-");
@@ -55,25 +73,43 @@ int main(int argc, char *argv[])
 	    break;
 
 	case '-':
-		int ret= compare_list(head1,head2);
+		ret= compare_list(head1,head2);
 		if(ret==OPERAND1)
 		{
-			subtraction(tail1,tail2,&headR,&tailR);
+			if(subtraction(tail1,tail2,&headR,&tailR) == FAILURE)
+			{
+				delete_list(&head1, &tail1);
+				delete_list(&head2, &tail2);
+				delete_list(&headR, &tailR);
+				return FAILURE;
+			}
 
 		}
 		if(ret==OPERAND2)
 		{
-			subtraction(tail2,tail1,&headR,&tailR);
+			if(subtraction(tail2,tail1,&headR,&tailR) == FAILURE)
+			{
+				delete_list(&head1, &tail1);
+				delete_list(&head2, &tail2);
+				delete_list(&headR, &tailR);
+				return FAILURE;
+			}
 			
 		}
 		if(ret==SAME)
 		{
-			subtraction(tail2,tail1,&headR,&tailR);
+			if(subtraction(tail2,tail1,&headR,&tailR) == FAILURE)
+			{
+				delete_list(&head1, &tail1);
+				delete_list(&head2, &tail2);
+				delete_list(&headR, &tailR);
+				return FAILURE;
+			}
 		}
 		printf("OPERAND1 -> %s\n",argv[1]);
 		printf("OPERATOR -> %s\n",argv[2]);
 		printf("OPERAND2 -> %s\n",argv[3]);
-		printf("\nRESULT : ");
+		printf("\nRESULT -> ");
 		if(sign_flag==1)
 		{
 			printf("-");
@@ -87,11 +123,17 @@ int main(int argc, char *argv[])
 
 	case 'x':
 	case 'X':
-		multiplication(tail1, tail2, &headR, &tailR);
+		if(multiplication(tail1, tail2, &headR, &tailR) == FAILURE)
+		{
+			delete_list(&head1, &tail1);
+			delete_list(&head2, &tail2);
+			delete_list(&headR, &tailR);
+			return FAILURE;
+		}
 		printf("OPERAND1 -> %s\n",argv[1]);
 		printf("OPERATOR -> %s\n",argv[2]);
 		printf("OPERAND2 -> %s\n",argv[3]);
-		printf("\nRESULT : ");
+		printf("\nRESULT -> ");
 		if(sign_flag==1)
 		{
 			printf("-");
@@ -105,19 +147,30 @@ int main(int argc, char *argv[])
 
 	case '/':
 		ret= compare_list(head1,head2);
-		if(ret==OPERAND2)
+		if(ret == OPERAND2)
 		{
-			insert_last(&headR,&tailR,0);
-			
+			if(insert_last(&headR, &tailR, 0) == FAILURE)
+			{
+				delete_list(&head1, &tail1);
+				delete_list(&head2, &tail2);
+				delete_list(&headR, &tailR);
+				return FAILURE;
+			}
 		}
 		else 
 		{
-			division(head1,head2, tail2, &headR, &tailR);
+			if(division(head1,head2,tail2,&headR,&tailR) == FAILURE)
+			{
+				delete_list(&head1, &tail1);
+				delete_list(&head2, &tail2);
+				delete_list(&headR, &tailR);
+				return FAILURE;
+			}
 		}
 		printf("OPERAND1 -> %s\n",argv[1]);
 		printf("OPERATOR -> %s\n",argv[2]);
 		printf("OPERAND2 -> %s\n",argv[3]);
-		printf("\nRESULT : ");
+		printf("\nRESULT -> ");
 		if(sign_flag==1)
 		{
 			printf("-");
@@ -133,5 +186,10 @@ int main(int argc, char *argv[])
 	default:
 	    printf("Invalid operator\n");
     }
+	delete_list(&head1, &tail1);
+	delete_list(&head2, &tail2);
+	delete_list(&headR, &tailR);
+
+	return SUCCESS;
 }
 

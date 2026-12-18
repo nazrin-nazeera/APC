@@ -1,6 +1,6 @@
 #include "apc.h"
 
-void subtraction(node *tail1, node *tail2, node **headR, node **tailR)
+int subtraction(node *tail1, node *tail2, node **headR, node **tailR)
 {
     node *temp1 = tail1;
     node *temp2 = tail2;
@@ -25,7 +25,10 @@ void subtraction(node *tail1, node *tail2, node **headR, node **tailR)
             borrow_flag=1;
         }
         value=num1-num2;
-        insert_first(headR,tailR,value);
+        if(insert_first(headR, tailR, value) == FAILURE)
+        {
+            return FAILURE;
+        }
         temp1=temp1->prev;
         if(temp2!=NULL)
         {
@@ -34,5 +37,5 @@ void subtraction(node *tail1, node *tail2, node **headR, node **tailR)
         
     }
     remove_pre_zeros(headR);
-
+    return SUCCESS;
 }

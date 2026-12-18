@@ -32,7 +32,7 @@ int cla_validation(int argc,char* argv[])
         return FAILURE;
     }
 
-    // operand1 : only the first character can be a sign, rest must be digits
+    // operand1 : only the first characterr can be a sign,rest should be digits
     start=0;
     if(argv[1][0]=='+' || argv[1][0]=='-')
     {
@@ -40,19 +40,19 @@ int cla_validation(int argc,char* argv[])
     }
     if(argv[1][start]=='\0')
     {
-        printf("Error : Operand '%s' has no digits\n", argv[1]);
+        printf("Error : Operand 1 '%s' has no digits\n", argv[1]);
         return FAILURE;
     }
     for(i=start;argv[1][i]!='\0';i++)
     {
         if(argv[1][i] < '0' || argv[1][i] > '9')
         {
-            printf("Error : Operand '%s' is not a valid number\n", argv[1]);
+            printf("Error : Operand 1 '%s' is not a valid number\n", argv[1]);
             return FAILURE;
         }
     }
 
-    // operand2 : only the first character can be a sign, rest must be digits
+    // operand2 : only the first characterr can be a sign,rest should be digits
     start=0;
     if(argv[3][0]=='+' || argv[3][0]=='-')
     {
@@ -60,14 +60,14 @@ int cla_validation(int argc,char* argv[])
     }
     if(argv[3][start]=='\0')
     {
-        printf("Error : Operand '%s' has no digits\n", argv[3]);
+        printf("Error : Operand 2 '%s' has no digits\n", argv[3]);
         return FAILURE;
     }
     for(i=start;argv[3][i]!='\0';i++)
     {
         if(argv[3][i] <'0' || argv[3][i] >'9')
         {
-            printf("Error : Operand '%s' is not a valid number\n", argv[3]);
+            printf("Error : Operand 2'%s' is not a valid number\n", argv[3]);
             return FAILURE;
         }
     }
@@ -93,27 +93,29 @@ int cla_validation(int argc,char* argv[])
     }
     return SUCCESS;
 }
-void create_list(char *opr, node **head, node **tail)
+int create_list(char *opr, node **head, node **tail)
 {
-    int i=0,data;
-
-    // skip the sign,only digits will go into the list
-    if(opr[0]=='+' || opr[0]=='-')
+    int i,start=0,data;
+    if(opr[0]=='+' || opr[0]=='-')// skipping the sign,only digits in list
     {
-        i=1;
+        start=1;
     }
-    for(i;opr[i]!='\0';i++)
+    for(i=start;opr[i]!='\0';i++)
     {
         data=opr[i]-'0';
-        insert_last(head,tail,data);
+        if(insert_last(head,tail,data) == FAILURE)
+        {
+            return FAILURE;
+        }
     }
+    return SUCCESS;
 }
 int insert_last(node **head, node **tail, int data)
 {
     node* new=malloc(sizeof(node));
     if(new==NULL)
     {
-        printf("Memory alloaction failed\n");
+        printf("Memory allocation failed\n");
         return FAILURE;
     }
     new->data=data;
@@ -198,7 +200,6 @@ void print_list(node *head)
 	    while (head)		
 	    {
 		    printf("%d", head -> data);
-
 		    head = head -> next;
 		    
 	    }

@@ -1,6 +1,6 @@
 #include "apc.h"
 
-void addition(node *tail1, node *tail2, node **headR, node **tailR)
+int addition(node *tail1, node *tail2, node **headR, node **tailR)
 {
     
     node* temp1=tail1;
@@ -22,7 +22,10 @@ void addition(node *tail1, node *tail2, node **headR, node **tailR)
         value=sum%10;
         carry=sum/10;
 
-        insert_first(headR,tailR,value);
+        if(insert_first(headR, tailR, value) == FAILURE)
+        {
+            return FAILURE;
+        }
         if(temp1!=NULL)
             temp1=temp1->prev;
         if(temp2!=NULL)
@@ -31,6 +34,10 @@ void addition(node *tail1, node *tail2, node **headR, node **tailR)
     }
     if(carry!=0)
     {
-        insert_first(headR,tailR,carry);
+        if(insert_first(headR, tailR, carry) == FAILURE)
+        {
+            return FAILURE;
+        }
     }
+    return SUCCESS;
 }

@@ -1,6 +1,6 @@
 #include "apc.h"
 
-void multiplication(node *tail1, node *tail2, node **headR1, node **tailR1)
+int multiplication(node *tail1, node *tail2, node **headR1, node **tailR1)
 {
     node* temp1=tail1,*temp2=tail2,*headR2=NULL,*tailR2=NULL,*head_AR=NULL,*tail_AR=NULL;
     int i,zeros=0,num1,num2,mult,value,carry=0,count=0;
@@ -8,7 +8,11 @@ void multiplication(node *tail1, node *tail2, node **headR1, node **tailR1)
     {
         for(i=0;i<zeros;i++)
         {
-            insert_first(&headR2,&tailR2,0);
+            if(insert_first(&headR2, &tailR2, 0) == FAILURE)
+            {
+                delete_list(&headR2, &tailR2);
+                return FAILURE;
+            }
         }
         carry=0;
         while(temp1!=NULL)
@@ -20,12 +24,20 @@ void multiplication(node *tail1, node *tail2, node **headR1, node **tailR1)
             carry=mult/10;
             if(count==0)
             {
-                insert_first(headR1,tailR1,value);
+                if(insert_first(headR1, tailR1, value) == FAILURE)
+                {
+                    delete_list(&headR2, &tailR2);
+                    return FAILURE;
+                }
                 
             }
             if(count!=0)
             {
-                insert_first(&headR2,&tailR2,value);
+                if(insert_first(&headR2, &tailR2, value) == FAILURE)
+                {
+                    delete_list(&headR2, &tailR2);
+                    return FAILURE;
+                }
                 
             }
             temp1=temp1->prev;
@@ -33,18 +45,31 @@ void multiplication(node *tail1, node *tail2, node **headR1, node **tailR1)
             {
                 if(count==0)
                 {
-                    insert_first(headR1,tailR1,carry);
+                    if(insert_first(headR1, tailR1, carry) == FAILURE)
+                    {
+                        delete_list(&headR2, &tailR2);
+                        return FAILURE;
+                    }
                     
                 }
                 if(count!=0)
                 {
-                    insert_first(&headR2,&tailR2,carry);
+                    if(insert_first(&headR2, &tailR2, carry) == FAILURE)
+                    {
+                        delete_list(&headR2, &tailR2);
+                        return FAILURE;
+                    }
                     
                 }
             }
             if(count>0 && temp1==NULL)
             {
-                addition(*tailR1,tailR2,&head_AR,&tail_AR);
+                if(addition(*tailR1, tailR2, &head_AR, &tail_AR) == FAILURE)
+                {
+                    delete_list(&headR2, &tailR2);
+                    delete_list(&head_AR, &tail_AR);
+                    return FAILURE;
+                }
                 delete_list(headR1,tailR1);
                 delete_list(&headR2,&tailR2);
                 *headR1=head_AR;
@@ -60,5 +85,6 @@ void multiplication(node *tail1, node *tail2, node **headR1, node **tailR1)
 
     }
     remove_pre_zeros(headR1);
+    return SUCCESS;
 
 }

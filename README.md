@@ -20,7 +20,7 @@ Operators: `+` `-` `x` `/` (use `x` for multiplication, because the shell expand
 | `./a.out -123 x -2` | `246` |
 | `./a.out 122307 / 61` | `2005` |
 | `./a.out 99999999999999999999 + 1` | `100000000000000000000` |
-| `./a.out 5 / 0` | `Error : Division by zero is undefined` |
+| `./a.out 5 / 0` | `Runtime error: divide by zero` |
 
 ## Skills Demonstrated
 

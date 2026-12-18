@@ -4,27 +4,27 @@ void sign_check(node* head1,node* head2,char* oper1,char* oper2,char* operator,i
     char sign= operator[0];
     int i=0;
     int first_neg=0;
-    if(oper1[i]== '-')
+    if(oper1[i] == '-')
     {
         first_neg=1;
     }
     i=0;
     int second_neg=0;
-    if(oper2[i]== '-')
+    if(oper2[i] == '-')
     {
         second_neg=1;
     }
-    if(head1->data==0)
+    if(head1->data == 0)
     {
         first_neg=0;
     }
-    if(head2->data==0)
+    if(head2->data == 0)
     {
         second_neg=0;
     }
     if(sign=='+')
     {
-        if(first_neg==0 && second_neg==1)
+        if(first_neg == 0 && second_neg == 1)
         {
             *oper_flag=1;
              if(compare_list(head1,head2)==OPERAND2)
@@ -36,7 +36,7 @@ void sign_check(node* head1,node* head2,char* oper1,char* oper2,char* operator,i
                 *sign_flag=0;
             }
         }
-        else if(first_neg==1 && second_neg==0)
+        else if(first_neg == 1 && second_neg == 0)
         {
             *oper_flag=1;
             if(compare_list(head1,head2)==OPERAND2)
